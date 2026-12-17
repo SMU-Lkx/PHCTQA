@@ -2,7 +2,7 @@
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 
-**Lightweight and rapid identification of ten head-thorax NCCT quality defects via physics-informed multi-view and multi-instance AI**
+**Lightweight and rapid identification of ten head-thorax NCCT quality defects via task-informed multi-view and multi-instance AI**
 
 <p align="center">
   <img src="assets/fig2_framework.png" width="90%" alt="PHCTQA Framework">
@@ -26,22 +26,22 @@ By establishing an immediate closed-loop from scan acquisition to quality assess
 
 - **Comprehensive coverage**: Simultaneously assesses 10 heterogeneous quality defects across head and thorax NCCT.
 - **Task-oriented multi-view integration (TOMVI)**: Each defect category is mapped to its clinically optimal observation plane (axial, sagittal, or bone MIP), mimicking how radiologists inspect scans.
-- **Physics-informed multiple instance learning (PIMIL)**: For artifact-type defects, each NCCT volume is treated as a "bag" of axial slices; anatomical and intensity-based priors filter redundant slices before an attention-based MIL module aggregates quality-related features — bypassing full-volume redundancy.
+- **task-informed multiple instance learning (TIMIL)**: For artifact-type defects, each NCCT volume is treated as a "bag" of axial slices; anatomical and intensity-based priors filter redundant slices before an attention-based MIL module aggregates quality-related features — bypassing full-volume redundancy.
 - **Lightweight & real-time**: EfficientNet-v2-s backbone; achieves second-level latency on NPU and ~20 s latency on standard CPU.
-- **Clinically validated**: Trained and validated on a retrospective multi-center dataset of 4,715 patients and a prospective dataset of 383 patients from five township health centers.
+- **Clinically validated**: Trained and validated on a retrospective multi-center dataset of 5,293 examinations and a prospective dataset of 766 examinations from six primary care institutions with limited resources, a shortage of radiology professionals, and varied scanning protocols.
 
 ## Performance Highlights
 
 | Metric | Head | Thorax |
 |---|---|---|
-| Macro-average AUC (external test set) | **87.50%** | **86.14%** |
+| Macro-average AUC (external test set) | **84.26%** | **91.16%** |
 | Macro-average ACC (external test set) | **82.9%** | **92.7%** |
 | Inference time (CPU, per case) | **~23 s** | **~20 s** |
 | Inference time (NPU, per case) | **~1.1 s** | **~1.6 s** |
 
-- **Speed**: On standard CPU hardware, PHCTQA processes each case **13.7–43.1%** faster than junior radiographers.
-- **Clinical impact**: Prospective deployment reduced overall patient rescanning rates by up to **66.7%** (e.g., head scans at Center D: 18.1% → 6.0%).
-- **AI assistance**: Providing PHCTQA outputs to junior radiographers improved their per-defect accuracy by **+17.5% to +37.9%** across external centers.
+- **Speed**: On standard CPU hardware, PHCTQA processes each case **11.9–30.1%** faster than junior radiographers.
+- **Clinical impact**: In matched six-month pre- and post-deployment windows, PHCTQA deployment was associated with a marked reduction in operator-controllable quality defects across both anatomical domains.
+- **AI assistance**: Providing PHCTQA outputs to readers improved their per-defect accuracy by **+3.0** to **+10.5** percentage points, with the largest gains observed for the junior radiographers.
 
 ## Demo
 The screen recording below shows PHCTQA performing real-time quality assessment on a thorax NCCT scan: DICOM loading → parallel multi-branch inference → quality result generation.
@@ -57,7 +57,7 @@ PHCTQA employs a task-oriented modular architecture comprising ten independent e
 
 **Task-oriented multi-view integration (TOMVI)**: Each defect category is mapped to its clinically optimal observation plane, mimicking how radiologists inspect scans.
 
-**Physics-informed multiple instance learning (PIMIL)**: For artifact-type defects, each NCCT volume is treated as a "bag" of axial slices; anatomical and intensity-based priors filter out redundant slices before an attention-based MIL module aggregates quality-related features — bypassing full-volume redundancy and enabling real-time CPU inference.
+**Task-informed multiple instance learning (TIMIL)**: For artifact-type defects, each NCCT volume is treated as a "bag" of axial slices; anatomical and intensity-based priors filter out redundant slices before an attention-based MIL module aggregates quality-related features — bypassing full-volume redundancy and enabling real-time CPU inference.
 
 Eight branches use deep learning models with a lightweight EfficientNet-v2-s backbone; the remaining two (incomplete vertex scan and incomplete apex scan) use efficient traditional image processing algorithms.
 
@@ -176,7 +176,7 @@ If you use this software in your research, please cite:
 
 ```bibtex
 @article{li2026phctqa,
-  title={Lightweight and rapid identification of ten head-thorax {NCCT} quality defects via physics-informed multi-view and multi-instance {AI}},
+  title={Lightweight and rapid identification of ten head-thorax {NCCT} quality defects via task-informed multi-view and multi-instance {AI}},
   author={Li, Yin and Long, Kaixing and Wan, Yun and Qin, Junpu and Wei, Chenghua and Li, Xi and Lv, Zhu and Liu, Xiaomei and Chen, Yijun and Long, Rifeng and Tian, Junjie and Zheng, Manman and Yuan, Guoping and Zhong, Liming and Yang, Wei and Yao, Lin},
   journal={Nature Communications},
   year={2026}

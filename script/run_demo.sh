@@ -13,7 +13,7 @@ DEVICE="${DEVICE:-cpu}"
 
 usage() {
   cat <<'EOF'
-Usage: bash scripts/run_demo.sh [options]
+Usage: bash script/run_demo.sh [options]
   --config PATH       Inference config. Default: config/inference/head.yaml
   --input PATH        DICOM directory or NIfTI case. Required unless using example data.
   --output PATH       JSON report path. Default: outputs/phctqa_report.json
@@ -40,7 +40,7 @@ done
 mkdir -p "$(dirname "${OUTPUT}")"
 
 CMD=(
-  "${PYTHON_BIN}" "${ROOT_DIR}/inference.py"
+  "${PYTHON_BIN}" -m phctqa.inference
   --config "${CONFIG}"
   --output "${OUTPUT}"
   --device "${DEVICE}"

@@ -70,7 +70,7 @@ def foreground_ratio(hu_slice: np.ndarray, air_thresh: int = -100) -> float:
     return float(fg_mask.sum() / fg_mask.size)
 
 # --------------------------------------------------------------------------- #
-# Physics-informed view extraction
+# Task-informed view extraction
 # --------------------------------------------------------------------------- #
 
 class Seg2Zero:

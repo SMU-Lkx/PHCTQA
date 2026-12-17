@@ -3,7 +3,7 @@ from setuptools import setup, find_packages
 setup(
     name="phctqa",
     version="1.0.0",
-    description="PHCTQA: Physics-informed Head and Thorax CT Quality Assessment",
+    description="PHCTQA: Task-informed Head and Thorax CT Quality Assessment",
     author="Your Name",
     python_requires=">=3.9",
     packages=find_packages(exclude=["tests", "scripts", "examples"]),

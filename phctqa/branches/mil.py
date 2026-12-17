@@ -1,7 +1,7 @@
 # phctqa/adapters/mil.py
 """Attention-based MIL adapter for PHCTQA.
 
-Implements the **physics-informed multiple instance learning** (PIMIL)
+Implements the **task-informed multiple instance learning** (TIMIL)
 architecture described in the manuscript.
 
 Supported branches:
@@ -176,7 +176,7 @@ class MILModel(nn.Module):
 
 
 # --------------------------------------------------------------------------- #
-# Physics-informed slice selection
+# Task-informed slice selection
 # --------------------------------------------------------------------------- #
 
 def select_slices_foreground(
@@ -311,7 +311,7 @@ class MILAdapter(BaseBranchAdapter):
         )
 
     def _load_prior_params(self, mil_cfg: Dict[str, Any]) -> Dict[str, Any]:
-        """Load physics-informed prior parameters."""
+        """Load task-informed prior parameters."""
         if self.prior == "foreground_screening":
             cfg = mil_cfg.get("foreground_screening", {})
             return {
@@ -385,7 +385,7 @@ class MILAdapter(BaseBranchAdapter):
                     }
                     return result
 
-        # 1. Physics-informed slice selection
+        # 1. Task-informed slice selection
         selected_indices = self._select_slices(volume_np)
         if not selected_indices:
             logger.warning(
@@ -428,7 +428,7 @@ class MILAdapter(BaseBranchAdapter):
         return result
 
     def _select_slices(self, volume: np.ndarray) -> List[int]:
-        """Apply physics-informed slice selection prior."""
+        """Apply task-informed slice selection prior."""
         if self.prior == "foreground_screening":
             return select_slices_foreground(
                 volume,
